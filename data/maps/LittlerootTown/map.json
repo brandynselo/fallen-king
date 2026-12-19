@@ -18,6 +18,11 @@
       "map": "MAP_ROUTE101",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_FALLEN_KING_GROVE",
+      "offset": 0,
+      "direction": "right"
     }
   ],
   "object_events": [

@@ -1,0 +1,54 @@
+mapscripts FallenKingGrove_MapScripts {
+    // Arm the entrance triggers until STEVEN has told the story once.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_SAW_FALLEN_KING_GROVE_STORY)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+}
+
+script FallenKingGrove_EventScript_StevenStory {
+    lockall
+    applymovement(LOCALID_FALLEN_KING_GROVE_STEVEN, moves(emote_exclamation_mark))
+    waitmovement(0)
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_right))
+    waitmovement(0)
+    // The entrance is two tiles tall: line STEVEN up with the player's row.
+    getplayerxy(VAR_TEMP_2, VAR_TEMP_3)
+    if (var(VAR_TEMP_3) == 9) {
+        applymovement(LOCALID_FALLEN_KING_GROVE_STEVEN, moves(walk_down, walk_left * 5))
+    } else {
+        applymovement(LOCALID_FALLEN_KING_GROVE_STEVEN, moves(walk_left * 5))
+    }
+    waitmovement(0)
+    msgbox(FallenKingGrove_Text_StevenIntro)
+    msgbox(FallenKingGrove_Text_StoryOfAZ)
+    closemessage
+    setflag(FLAG_SAW_FALLEN_KING_GROVE_STORY)
+    setvar(VAR_TEMP_1, 0)
+    releaseall
+}
+
+script FallenKingGrove_EventScript_Steven {
+    msgbox(FallenKingGrove_Text_StevenAfterStory, MSGBOX_NPC)
+}
+
+text FallenKingGrove_Text_StevenIntro {
+    format("Oh, hello. I didn't expect anyone to find this grove.\p"
+           "My name is STEVEN. I travel the world in search of rare stones.")
+}
+
+text FallenKingGrove_Text_StoryOfAZ {
+    format("Do you know the legend of AZ?\p"
+           "Three thousand years ago, he was a king in the far-off KALOS region. He loved his FLOETTE dearly.\p"
+           "When war broke out, FLOETTE was taken from him and never came back.\p"
+           "Mad with grief, AZ built a machine to bring it back to life.\p"
+           "It worked… But in his rage, AZ turned the machine into an ultimate weapon and ended the war, wiping out countless lives.\p"
+           "Horrified, FLOETTE left him. And the machine had made AZ immortal.\p"
+           "Since then, the fallen king has wandered the world alone, still searching for the one he lost…")
+}
+
+text FallenKingGrove_Text_StevenAfterStory {
+    format("AZ, the fallen king…\p"
+           "I wonder if he is still out there, searching for his FLOETTE.")
+}
