@@ -249,6 +249,10 @@ LittlerootTown_EventScript_Boy::
 	msgbox LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC
 	end
 
+LittlerootTown_EventScript_TechScientist::
+	msgbox LittlerootTown_Text_TechnologyIsIncredible, MSGBOX_NPC
+	end
+
 LittlerootTown_EventScript_Twin::
 	lock
 	faceplayer
@@ -1014,3 +1018,8 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
 
+LittlerootTown_Text_TechnologyIsIncredible:
+	.string "Technology is incredible!\p"
+	.string "Thanks to Claude Code, it's now\n"
+	.string "possible to create your AI driven\l"
+	.string "romhack.$"
