@@ -41,6 +41,6 @@ order or count of existing species does: stop and ask.
 
 ## 4. Verify
 
-`/build` then `make check` (C data changed). In game: obtain it (debug menu or a temporary
+`/build-rom` then `make check` (C data changed). In game: obtain it (debug menu or a temporary
 script that is **not** committed), check summary screen, Pokédex, battle sprites, cry,
 icon and evolution.

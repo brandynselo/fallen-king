@@ -72,5 +72,5 @@ Use only classes, pics, music and AI flags that already exist (check the existin
 
 ## 4. Verify
 
-`/build` (trainerproc errors point to the `.party` line). In game: walk into sight range,
+`/build-rom` (trainerproc errors point to the `.party` line). In game: walk into sight range,
 fight, check that the trainer does not re-battle after the win.

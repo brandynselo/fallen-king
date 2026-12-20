@@ -17,7 +17,7 @@ Target: **always `dev`**, on `origin` (`brandynselo/fallen-king`). Never `main`,
    git diff --stat origin/dev...HEAD
    ```
 3. Build results must be real: if `make` (and `make check` when C changed) was not run on the
-   last commit, say so or run `/build`.
+   last commit, say so or run `/build-rom`.
 
 ## Template (in French, the team's language)
 

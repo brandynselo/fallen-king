@@ -44,5 +44,5 @@ Placeholders and control codes (from `charmap.txt`), never typed by hand as byte
 
 ## Verify
 
-Build (`/build`) — Poryscript errors on unknown characters or bad `format()` use. In game,
+Build (`/build-rom`) — Poryscript errors on unknown characters or bad `format()` use. In game,
 read every box: no overflow, no cut words, `{PLAYER}` replaced.
