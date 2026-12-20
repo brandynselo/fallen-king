@@ -27,8 +27,10 @@ script FallenKingGrove_EventScript_StevenStory {
     msgbox(FallenKingGrove_Text_StoryOfAZ)
     msgbox(FallenKingGrove_Text_ForgottenLegend)
     setflag(FLAG_SAW_FALLEN_KING_GROVE_STORY)
-    // 2 disarms the entrance triggers and tells GiveRalts that the player stands at the entrance.
-    setvar(VAR_TEMP_1, 2)
+    setvar(VAR_TEMP_1, 0)
+    // Tells GiveRalts that the player stands at the entrance. Not VAR_TEMP_1: GiveRalts
+    // overwrites it through its alias VAR_TEMP_TRANSFERRED_SPECIES.
+    setvar(VAR_TEMP_4, 1)
     goto(FallenKingGrove_EventScript_GiveRalts)
 }
 
@@ -70,8 +72,8 @@ script FallenKingGrove_EventScript_GiveRalts {
     setflag(FLAG_SYS_POKEMON_GET)
     closemessage
     // The scene needs the player at the entrance, where the story leaves them.
-    if (var(VAR_TEMP_1) == 2) {
-        setvar(VAR_TEMP_1, 0)
+    if (var(VAR_TEMP_4) == 1) {
+        setvar(VAR_TEMP_4, 0)
         call(FallenKingGrove_EventScript_MysteryTrainer)
     }
     releaseall
