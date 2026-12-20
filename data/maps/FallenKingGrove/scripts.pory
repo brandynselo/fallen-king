@@ -23,14 +23,57 @@ script FallenKingGrove_EventScript_StevenStory {
     waitmovement(0)
     msgbox(FallenKingGrove_Text_StevenIntro)
     msgbox(FallenKingGrove_Text_StoryOfAZ)
-    closemessage
+    msgbox(FallenKingGrove_Text_ForgottenLegend)
     setflag(FLAG_SAW_FALLEN_KING_GROVE_STORY)
     setvar(VAR_TEMP_1, 0)
-    releaseall
+    goto(FallenKingGrove_EventScript_GiveRalts)
 }
 
 script FallenKingGrove_EventScript_Steven {
-    msgbox(FallenKingGrove_Text_StevenAfterStory, MSGBOX_NPC)
+    lock
+    faceplayer
+    // The gift is retried here if the party and the PC were full during the story.
+    if (!flag(FLAG_RECEIVED_FALLEN_KING_RALTS)) {
+        goto(FallenKingGrove_EventScript_GiveRalts)
+    }
+    msgbox(FallenKingGrove_Text_StevenAfterStory)
+    release
+}
+
+script FallenKingGrove_EventScript_GiveRalts {
+    msgbox(FallenKingGrove_Text_StevenGiftOffer)
+    setvar(VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_RALTS)
+    // Male only: Galladite needs GALLADE, which only male KIRLIA evolve into.
+    givemon(SPECIES_RALTS, 5, ITEM_GALLADITE, ball=ITEM_CHERISH_BALL, gender=MON_MALE, shinyMode=SHINY_MODE_ALWAYS)
+    if (var(VAR_RESULT) == MON_GIVEN_TO_PARTY) {
+        call(FallenKingGrove_EventScript_ReceivedRaltsFanfare)
+        msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            call(Common_EventScript_GetGiftMonPartySlot)
+            call(Common_EventScript_NameReceivedPartyMon)
+        }
+    } elif (var(VAR_RESULT) == MON_GIVEN_TO_PC) {
+        call(FallenKingGrove_EventScript_ReceivedRaltsFanfare)
+        msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            call(Common_EventScript_NameReceivedBoxMon)
+        }
+        call(Common_EventScript_TransferredToPC)
+    } else {
+        goto(Common_EventScript_NoMoreRoomForPokemon)
+    }
+    setflag(FLAG_RECEIVED_FALLEN_KING_RALTS)
+    closemessage
+    releaseall
+}
+
+script FallenKingGrove_EventScript_ReceivedRaltsFanfare {
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(FallenKingGrove_Text_ObtainedRalts)
+    waitmessage
+    waitfanfare
+    bufferspeciesname(STR_VAR_1, SPECIES_RALTS)
+    return
 }
 
 text FallenKingGrove_Text_StevenIntro {
@@ -46,6 +89,22 @@ text FallenKingGrove_Text_StoryOfAZ {
            "It worked… But in his rage, AZ turned the machine into an ultimate weapon and ended the war, wiping out countless lives.\p"
            "Horrified, FLOETTE left him. And the machine had made AZ immortal.\p"
            "Since then, the fallen king has wandered the world alone, still searching for the one he lost…")
+}
+
+text FallenKingGrove_Text_ForgottenLegend {
+    format("There is also a forgotten legend.\p"
+           "It says the first TRAINERS set out to find AZ and make him pay for his war crimes.\p"
+           "But one brave soul among them uncovered the truth about him… and let him go.\p"
+           "What truth? No one knows.")
+}
+
+text FallenKingGrove_Text_StevenGiftOffer {
+    format("That hero had a very special POKéMON.\p"
+           "Here, take it.")
+}
+
+text FallenKingGrove_Text_ObtainedRalts {
+    format("{PLAYER} received a shiny RALTS!")
 }
 
 text FallenKingGrove_Text_StevenAfterStory {
