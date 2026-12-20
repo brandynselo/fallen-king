@@ -833,6 +833,17 @@ const struct Tileset gTileset_UnionRoom =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_LittlerootTown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LittlerootTown,
+    .palettes = gTilesetPalettes_LittlerootTown,
+    .metatiles = gMetatiles_LittlerootTown,
+    .metatileAttributes = gMetatileAttributes_LittlerootTown,
+    .callback = NULL,
+};
+
 #else
 
 // FRLG tilesets
