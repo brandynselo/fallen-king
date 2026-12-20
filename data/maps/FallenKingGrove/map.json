@@ -2,7 +2,7 @@
   "id": "MAP_FALLEN_KING_GROVE",
   "name": "FallenKingGrove",
   "layout": "LAYOUT_FALLEN_KING_GROVE",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_PETALBURG_WOODS",
   "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
