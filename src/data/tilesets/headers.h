@@ -844,6 +844,17 @@ const struct Tileset gTileset_LittlerootTown =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_FallenKingGrove =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FallenKingGrove,
+    .palettes = gTilesetPalettes_FallenKingGrove,
+    .metatiles = gMetatiles_FallenKingGrove,
+    .metatileAttributes = gMetatileAttributes_FallenKingGrove,
+    .callback = NULL,
+};
+
 #else
 
 // FRLG tilesets
