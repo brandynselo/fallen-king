@@ -9330,7 +9330,7 @@
       "width": 20,
       "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "secondary_tileset": "gTileset_FallenKingGrove",
       "border_filepath": "data/layouts/FallenKingGrove/border.bin",
       "blockdata_filepath": "data/layouts/FallenKingGrove/map.bin",
       "layout_version": "emerald"

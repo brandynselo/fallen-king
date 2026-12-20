@@ -18,11 +18,6 @@
       "map": "MAP_ROUTE101",
       "offset": 0,
       "direction": "up"
-    },
-    {
-      "map": "MAP_FALLEN_KING_GROVE",
-      "offset": 0,
-      "direction": "right"
     }
   ],
   "object_events": [
@@ -176,6 +171,20 @@
       "elevation": 0,
       "dest_map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 19,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_FALLEN_KING_GROVE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 19,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_FALLEN_KING_GROVE",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [
