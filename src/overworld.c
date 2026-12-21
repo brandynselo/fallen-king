@@ -10,6 +10,7 @@
 #include "clock.h"
 #include "dexnav.h"
 #include "event_data.h"
+#include "fallen_king_start.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fake_rtc.h"
@@ -1941,7 +1942,7 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (IS_FRLG)
+    if (IS_FRLG || FallenKingStart_IsOldIllumis())
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;

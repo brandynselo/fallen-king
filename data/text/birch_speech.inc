@@ -56,3 +56,11 @@ gText_Birch_AreYouReady::
 	.string "Perhaps our paths will cross\n"
 	.string "again one day.\p"
 	.string "$"
+
+gText_Birch_WhereToStart::
+	.string "Where will your journey begin?$"
+
+gText_Birch_JourneyBegins::
+	.string "Then off you go!\p"
+	.string "May your courage light the way.\p"
+	.string "$"

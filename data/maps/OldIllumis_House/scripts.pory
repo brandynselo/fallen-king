@@ -1,0 +1,11 @@
+mapscripts OldIllumis_House_MapScripts {}
+
+script OldIllumis_House_EventScript_Villager {
+    msgbox(OldIllumis_House_Text_Villager, MSGBOX_NPC)
+}
+
+text OldIllumis_House_Text_Villager {
+    format("Welcome to OLD ILLUMIS!\p"
+           "Not many travelers find their way here.\p"
+           "The forest hides us from the rest of HOENN.")
+}

@@ -1,0 +1,47 @@
+mapscripts OldIllumis_Inn_MapScripts {
+    // Whiting out after visiting the inn brings the player back to its healer.
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_OLD_ILLUMIS)
+    }
+}
+
+script OldIllumis_Inn_EventScript_Healer {
+    lock
+    faceplayer
+    msgbox(OldIllumis_Inn_Text_HealerOffer, MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        closemessage
+        fadescreen(FADE_TO_BLACK)
+        playfanfare(MUS_HEAL)
+        waitfanfare
+        special(HealPlayerParty)
+        fadescreen(FADE_FROM_BLACK)
+        msgbox(OldIllumis_Inn_Text_HealerDone)
+    } else {
+        msgbox(OldIllumis_Inn_Text_HealerDeclined)
+    }
+    release
+}
+
+script OldIllumis_Inn_EventScript_Patron {
+    msgbox(OldIllumis_Inn_Text_Patron, MSGBOX_NPC)
+}
+
+text OldIllumis_Inn_Text_HealerOffer {
+    format("Welcome to the SLEEPING KING INN, traveler.\p"
+           "Shall I let your POKéMON rest by the fire?")
+}
+
+text OldIllumis_Inn_Text_HealerDone {
+    format("Your POKéMON are fully rested.\p"
+           "May the road be kind to you!")
+}
+
+text OldIllumis_Inn_Text_HealerDeclined {
+    format("Come back whenever you need some rest.")
+}
+
+text OldIllumis_Inn_Text_Patron {
+    format("A man with silver hair stopped by last week.\p"
+           "He asked about the castle… and about a king who never dies.")
+}

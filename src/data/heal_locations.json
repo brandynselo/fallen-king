@@ -349,6 +349,16 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_OLD_ILLUMIS",
+      "map": "MAP_OLD_ILLUMIS",
+      "x": 16,
+      "y": 28,
+      "respawn_map": "MAP_OLD_ILLUMIS_INN",
+      "respawn_npc": "LOCALID_OLD_ILLUMIS_INN_HEALER",
+      "respawn_x": 6,
+      "respawn_y": 4
     }
   ]
 }

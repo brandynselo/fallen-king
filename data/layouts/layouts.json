@@ -9334,6 +9334,39 @@
       "border_filepath": "data/layouts/FallenKingGrove/border.bin",
       "blockdata_filepath": "data/layouts/FallenKingGrove/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLD_ILLUMIS",
+      "name": "OldIllumis_Layout",
+      "width": 60,
+      "height": 60,
+      "primary_tileset": "gTileset_Medieval",
+      "secondary_tileset": "gTileset_OldIllumis",
+      "border_filepath": "data/layouts/OldIllumis/border.bin",
+      "blockdata_filepath": "data/layouts/OldIllumis/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLD_ILLUMIS_INN",
+      "name": "OldIllumis_Inn_Layout",
+      "width": 12,
+      "height": 10,
+      "primary_tileset": "gTileset_Medieval",
+      "secondary_tileset": "gTileset_OldIllumisInterior",
+      "border_filepath": "data/layouts/OldIllumis_Inn/border.bin",
+      "blockdata_filepath": "data/layouts/OldIllumis_Inn/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLD_ILLUMIS_HOUSE",
+      "name": "OldIllumis_House_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_Medieval",
+      "secondary_tileset": "gTileset_OldIllumisInterior",
+      "border_filepath": "data/layouts/OldIllumis_House/border.bin",
+      "blockdata_filepath": "data/layouts/OldIllumis_House/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
