@@ -855,6 +855,39 @@ const struct Tileset gTileset_FallenKingGrove =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Medieval =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Medieval,
+    .palettes = gTilesetPalettes_Medieval,
+    .metatiles = gMetatiles_Medieval,
+    .metatileAttributes = gMetatileAttributes_Medieval,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_OldIllumis =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OldIllumis,
+    .palettes = gTilesetPalettes_OldIllumis,
+    .metatiles = gMetatiles_OldIllumis,
+    .metatileAttributes = gMetatileAttributes_OldIllumis,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_OldIllumisInterior =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OldIllumisInterior,
+    .palettes = gTilesetPalettes_OldIllumisInterior,
+    .metatiles = gMetatiles_OldIllumisInterior,
+    .metatileAttributes = gMetatileAttributes_OldIllumisInterior,
+    .callback = NULL,
+};
+
 #else
 
 // FRLG tilesets
