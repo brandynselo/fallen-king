@@ -14,6 +14,7 @@
 #include "link.h"
 #include "main.h"
 #include "main_menu.h"
+#include "fallen_king_start.h"
 #include "menu.h"
 #include "list_menu.h"
 #include "mystery_event_menu.h"
@@ -233,6 +234,10 @@ static void Task_NewGameBirchSpeech_SlidePlatformAway2(u8);
 static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8);
 static void Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter(u8);
 static void Task_NewGameBirchSpeech_AreYouReady(u8);
+static void Task_NewGameBirchSpeech_WhereToStart(u8);
+static void Task_NewGameBirchSpeech_WaitToShowStartMenu(u8);
+static void Task_NewGameBirchSpeech_ChooseStart(u8);
+static void NewGameBirchSpeech_ShowStartMenu(void);
 static void Task_NewGameBirchSpeech_ShrinkPlayer(u8);
 static void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *);
 static void Task_NewGameBirchSpeech_WaitForPlayerShrink(u8);
@@ -391,6 +396,8 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] =
     DUMMY_WIN_TEMPLATE
 };
 
+#define WIN_START_MENU 3
+
 static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] =
 {
     {
@@ -419,6 +426,16 @@ static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] =
         .height = 10,
         .paletteNum = 15,
         .baseBlock = 0x85
+    },
+    [WIN_START_MENU] = {
+        .bg = 0,
+        .tilemapLeft = 19,
+        .tilemapTop = 5,
+        .width = 9,
+        .height = 4,
+        .paletteNum = 15,
+        // Reuses the gender and name windows' tiles: both are closed when this menu opens.
+        .baseBlock = 0x6D
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -475,6 +492,17 @@ static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[] =
 static const struct MenuAction sMenuActions_Gender[] = {
     {gText_Boy, {NULL}},
     {gText_Girl, {NULL}}
+};
+
+enum
+{
+    START_LITTLEROOT,
+    START_OLD_ILLUMIS,
+};
+
+static const struct MenuAction sMenuActions_StartLocation[] = {
+    [START_LITTLEROOT] = {COMPOUND_STRING("LITTLEROOT"), {NULL}},
+    [START_OLD_ILLUMIS] = {COMPOUND_STRING("OLD ILLUMIS"), {NULL}},
 };
 
 static const u8 *const sMalePresetNames[] = {
@@ -1759,8 +1787,50 @@ static void Task_NewGameBirchSpeech_AreYouReady(u8 taskId)
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
         StringExpandPlaceholders(gStringVar4, gText_Birch_AreYouReady);
         AddTextPrinterForMessage(TRUE);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_ShrinkPlayer;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WhereToStart;
     }
+}
+
+// The call to adventure ends on a choice: the classic story in Littleroot or the Old Illumis sandbox.
+static void Task_NewGameBirchSpeech_WhereToStart(u8 taskId)
+{
+    if (gTasks[taskId].tIsDoneFadingSprites)
+    {
+        gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
+        if (!RunTextPrintersAndIsPrinter0Active())
+        {
+            NewGameBirchSpeech_ClearWindow(0);
+            StringExpandPlaceholders(gStringVar4, gText_Birch_WhereToStart);
+            AddTextPrinterForMessage(TRUE);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowStartMenu;
+        }
+    }
+}
+
+static void Task_NewGameBirchSpeech_WaitToShowStartMenu(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active())
+    {
+        NewGameBirchSpeech_ShowStartMenu();
+        gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseStart;
+    }
+}
+
+static void Task_NewGameBirchSpeech_ChooseStart(u8 taskId)
+{
+    s8 choice = Menu_ProcessInputNoWrap();
+
+    // B is ignored: the player has to pick a starting point.
+    if (choice != START_LITTLEROOT && choice != START_OLD_ILLUMIS)
+        return;
+
+    PlaySE(SE_SELECT);
+    FallenKingStart_SetOldIllumis(choice == START_OLD_ILLUMIS);
+    NewGameBirchSpeech_ClearGenderWindow(WIN_START_MENU, TRUE);
+    NewGameBirchSpeech_ClearWindow(0);
+    StringExpandPlaceholders(gStringVar4, gText_Birch_JourneyBegins);
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_ShrinkPlayer;
 }
 
 static void Task_NewGameBirchSpeech_ShrinkPlayer(u8 taskId)
@@ -2126,6 +2196,16 @@ static void NewGameBirchSpeech_ShowGenderMenu(void)
     InitMenuInUpperLeftCornerNormal(1, ARRAY_COUNT(sMenuActions_Gender), 0);
     PutWindowTilemap(1);
     CopyWindowToVram(1, COPYWIN_FULL);
+}
+
+static void NewGameBirchSpeech_ShowStartMenu(void)
+{
+    DrawMainMenuWindowBorder(&sNewGameBirchSpeechTextWindows[WIN_START_MENU], 0xF3);
+    FillWindowPixelBuffer(WIN_START_MENU, PIXEL_FILL(1));
+    PrintMenuTable(WIN_START_MENU, ARRAY_COUNT(sMenuActions_StartLocation), sMenuActions_StartLocation);
+    InitMenuInUpperLeftCornerNormal(WIN_START_MENU, ARRAY_COUNT(sMenuActions_StartLocation), 0);
+    PutWindowTilemap(WIN_START_MENU);
+    CopyWindowToVram(WIN_START_MENU, COPYWIN_FULL);
 }
 
 static s8 NewGameBirchSpeech_ProcessGenderMenuInput(void)
