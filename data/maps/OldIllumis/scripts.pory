@@ -1,0 +1,156 @@
+mapscripts OldIllumis_MapScripts {
+    // Arm the park gate triggers until the player has a POKéMON to face the tall grass.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_RECEIVED_OLD_ILLUMIS_RALTS)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+}
+
+script OldIllumis_EventScript_Ralts {
+    lock
+    faceplayer
+    playmoncry(SPECIES_RALTS, CRY_MODE_NORMAL)
+    msgbox(OldIllumis_Text_RaltsLooksAtYou)
+    waitmoncry
+    setvar(VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_RALTS)
+    // Male only: Galladite needs GALLADE, which only male KIRLIA evolve into.
+    givemon(SPECIES_RALTS, 5, ITEM_GALLADITE, ball=ITEM_CHERISH_BALL, gender=MON_MALE, shinyMode=SHINY_MODE_ALWAYS)
+    if (var(VAR_RESULT) == MON_GIVEN_TO_PARTY) {
+        call(OldIllumis_EventScript_ReceivedRaltsFanfare)
+        msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            call(Common_EventScript_GetGiftMonPartySlot)
+            call(Common_EventScript_NameReceivedPartyMon)
+        }
+    } elif (var(VAR_RESULT) == MON_GIVEN_TO_PC) {
+        call(OldIllumis_EventScript_ReceivedRaltsFanfare)
+        msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            call(Common_EventScript_NameReceivedBoxMon)
+        }
+        call(Common_EventScript_TransferredToPC)
+    } else {
+        goto(Common_EventScript_NoMoreRoomForPokemon)
+    }
+    setflag(FLAG_RECEIVED_OLD_ILLUMIS_RALTS)
+    // A sandbox start skips the story event that unlocks the POKéMON menu.
+    setflag(FLAG_SYS_POKEMON_GET)
+    setvar(VAR_TEMP_1, 0)
+    removeobject(LOCALID_OLD_ILLUMIS_RALTS)
+    release
+}
+
+script OldIllumis_EventScript_ReceivedRaltsFanfare {
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(OldIllumis_Text_ObtainedRalts)
+    waitmessage
+    waitfanfare
+    bufferspeciesname(STR_VAR_1, SPECIES_RALTS)
+    return
+}
+
+script OldIllumis_EventScript_ParkGateTrigger {
+    lockall
+    applymovement(LOCALID_OLD_ILLUMIS_GUARD, moves(emote_exclamation_mark))
+    waitmovement(0)
+    msgbox(OldIllumis_Text_GuardNeedPokemon)
+    closemessage
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_up))
+    waitmovement(0)
+    releaseall
+}
+
+script OldIllumis_EventScript_Guard {
+    lock
+    faceplayer
+    if (flag(FLAG_RECEIVED_OLD_ILLUMIS_RALTS)) {
+        msgbox(OldIllumis_Text_GuardTakeCare)
+    } else {
+        msgbox(OldIllumis_Text_GuardNeedPokemon)
+    }
+    release
+}
+
+script OldIllumis_EventScript_Elder {
+    msgbox(OldIllumis_Text_ElderLegend, MSGBOX_NPC)
+}
+
+script OldIllumis_EventScript_Merchant {
+    msgbox(OldIllumis_Text_MerchantClosed, MSGBOX_NPC)
+}
+
+script OldIllumis_EventScript_CitySign {
+    msgbox(OldIllumis_Text_CitySign, MSGBOX_SIGN)
+}
+
+script OldIllumis_EventScript_InnSign {
+    msgbox(OldIllumis_Text_InnSign, MSGBOX_SIGN)
+}
+
+script OldIllumis_EventScript_CastleGate {
+    msgbox(OldIllumis_Text_CastleGate, MSGBOX_SIGN)
+}
+
+script OldIllumis_EventScript_Statue {
+    msgbox(OldIllumis_Text_Statue, MSGBOX_SIGN)
+}
+
+script OldIllumis_EventScript_LockedDoor {
+    msgbox(OldIllumis_Text_LockedDoor, MSGBOX_SIGN)
+}
+
+text OldIllumis_Text_RaltsLooksAtYou {
+    format("A RALTS is looking at you curiously…\p"
+           "It seems to want to come along!")
+}
+
+text OldIllumis_Text_ObtainedRalts {
+    format("{PLAYER} received a shiny RALTS!")
+}
+
+text OldIllumis_Text_GuardNeedPokemon {
+    format("Hold on, traveler!\p"
+           "The tall grass past this gate is full of wild POKéMON.\p"
+           "Don't go in there without a POKéMON of your own!")
+}
+
+text OldIllumis_Text_GuardTakeCare {
+    format("So you have a partner now.\p"
+           "Off you go, then. Mind the tall grass!")
+}
+
+text OldIllumis_Text_ElderLegend {
+    format("This city is older than any map.\p"
+           "Three thousand years ago, a king ruled from that castle.\p"
+           "Then war took everything he loved… and the gate has been sealed ever since.")
+}
+
+text OldIllumis_Text_MerchantClosed {
+    format("The merchants will open their stalls soon.\p"
+           "Come back later, traveler!")
+}
+
+text OldIllumis_Text_CitySign {
+    format("OLD ILLUMIS\N"
+           "The city that remembers the king.")
+}
+
+text OldIllumis_Text_InnSign {
+    format("THE SLEEPING KING INN\N"
+           "Rest your POKéMON by the fire.")
+}
+
+text OldIllumis_Text_CastleGate {
+    format("The castle gate is sealed shut.\p"
+           "No one has opened it in centuries.")
+}
+
+text OldIllumis_Text_Statue {
+    format("A statue of XERNEAS, the POKéMON said to give everlasting life.\p"
+           "The plaque reads: “For the king who lost what he loved most.”")
+}
+
+text OldIllumis_Text_LockedDoor {
+    format("The door is locked.")
+}

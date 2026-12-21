@@ -1,0 +1,241 @@
+{
+  "id": "MAP_OLD_ILLUMIS",
+  "name": "OldIllumis",
+  "layout": "LAYOUT_OLD_ILLUMIS",
+  "music": "MUS_VERDANTURF",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_OLD_ILLUMIS",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_OLD_ILLUMIS_RALTS",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES_SHINY(RALTS)",
+      "x": 33,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OldIllumis_EventScript_Ralts",
+      "flag": "FLAG_RECEIVED_OLD_ILLUMIS_RALTS"
+    },
+    {
+      "local_id": "LOCALID_OLD_ILLUMIS_GUARD",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "x": 28,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OldIllumis_EventScript_Guard",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_OLD_ILLUMIS_ELDER",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 25,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OldIllumis_EventScript_Elder",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_OLD_ILLUMIS_MERCHANT",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 42,
+      "y": 38,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OldIllumis_EventScript_Merchant",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 16,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_OLD_ILLUMIS_INN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_OLD_ILLUMIS_HOUSE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 48,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "OldIllumis_EventScript_ParkGateTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 48,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "OldIllumis_EventScript_ParkGateTrigger"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_CitySign"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 28,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_InnSign"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_CastleGate"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_Statue"
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_Statue"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 36,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 43,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 50,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 50,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 43,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 43,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 43,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldIllumis_EventScript_LockedDoor"
+    }
+  ]
+}

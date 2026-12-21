@@ -1638,6 +1638,14 @@
       "y": 11,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_OLD_ILLUMIS",
+      "name": "OLD ILLUMIS",
+      "x": 3,
+      "y": 11,
+      "width": 1,
+      "height": 1
     }
   ]
 }
