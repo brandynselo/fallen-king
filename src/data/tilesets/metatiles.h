@@ -216,6 +216,15 @@ const u16 gMetatileAttributes_LittlerootTown[] = INCBIN_U16("data/tilesets/secon
 const u16 gMetatiles_FallenKingGrove[] = INCBIN_U16("data/tilesets/secondary/fallen_king_grove/metatiles.bin");
 const u16 gMetatileAttributes_FallenKingGrove[] = INCBIN_U16("data/tilesets/secondary/fallen_king_grove/metatile_attributes.bin");
 
+const u16 gMetatiles_Medieval[] = INCBIN_U16("data/tilesets/primary/medieval/metatiles.bin");
+const u16 gMetatileAttributes_Medieval[] = INCBIN_U16("data/tilesets/primary/medieval/metatile_attributes.bin");
+
+const u16 gMetatiles_OldIllumis[] = INCBIN_U16("data/tilesets/secondary/old_illumis/metatiles.bin");
+const u16 gMetatileAttributes_OldIllumis[] = INCBIN_U16("data/tilesets/secondary/old_illumis/metatile_attributes.bin");
+
+const u16 gMetatiles_OldIllumisInterior[] = INCBIN_U16("data/tilesets/secondary/old_illumis_interior/metatiles.bin");
+const u16 gMetatileAttributes_OldIllumisInterior[] = INCBIN_U16("data/tilesets/secondary/old_illumis_interior/metatile_attributes.bin");
+
 #else
 
 const u16 gMetatiles_Building_Frlg[] = INCBIN_U16("data/tilesets/primary/building_frlg/metatiles.bin");
