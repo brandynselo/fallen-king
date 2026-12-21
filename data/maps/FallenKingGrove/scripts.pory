@@ -1,6 +1,8 @@
 mapscripts FallenKingGrove_MapScripts {
     // Arm the entrance triggers until STEVEN has told the story once.
     MAP_SCRIPT_ON_TRANSITION {
+        // The mysterious trainer only exists during their scene.
+        setflag(FLAG_HIDE_FALLEN_KING_GROVE_MYSTERY)
         if (!flag(FLAG_SAW_FALLEN_KING_GROVE_STORY)) {
             setvar(VAR_TEMP_1, 1)
         }
@@ -26,6 +28,9 @@ script FallenKingGrove_EventScript_StevenStory {
     msgbox(FallenKingGrove_Text_ForgottenLegend)
     setflag(FLAG_SAW_FALLEN_KING_GROVE_STORY)
     setvar(VAR_TEMP_1, 0)
+    // Tells GiveRalts that the player stands at the entrance. Not VAR_TEMP_1: GiveRalts
+    // overwrites it through its alias VAR_TEMP_TRANSFERRED_SPECIES.
+    setvar(VAR_TEMP_4, 1)
     goto(FallenKingGrove_EventScript_GiveRalts)
 }
 
@@ -63,8 +68,51 @@ script FallenKingGrove_EventScript_GiveRalts {
         goto(Common_EventScript_NoMoreRoomForPokemon)
     }
     setflag(FLAG_RECEIVED_FALLEN_KING_RALTS)
+    // The grove can be reached before the starter: unlock the POKéMON menu.
+    setflag(FLAG_SYS_POKEMON_GET)
     closemessage
+    // The scene needs the player at the entrance, where the story leaves them.
+    if (var(VAR_TEMP_4) == 1) {
+        setvar(VAR_TEMP_4, 0)
+        call(FallenKingGrove_EventScript_MysteryTrainer)
+    }
     releaseall
+}
+
+script FallenKingGrove_EventScript_MysteryTrainer {
+    getplayerxy(VAR_TEMP_2, VAR_TEMP_3)
+    // Enter from the west edge, on the player's row (8 or 9).
+    setobjectxyperm(LOCALID_FALLEN_KING_GROVE_MYSTERY, 0, VAR_TEMP_3)
+    clearflag(FLAG_HIDE_FALLEN_KING_GROVE_MYSTERY)
+    addobject(LOCALID_FALLEN_KING_GROVE_MYSTERY)
+    playbgm(MUS_ENCOUNTER_SUSPICIOUS, FALSE)
+    applymovement(LOCALID_FALLEN_KING_GROVE_MYSTERY, moves(walk_right))
+    waitmovement(0)
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(emote_exclamation_mark, face_left))
+    waitmovement(0)
+    applymovement(LOCALID_FALLEN_KING_GROVE_STEVEN, moves(emote_question_mark))
+    waitmovement(0)
+    msgbox(FallenKingGrove_Text_StevenWhoAreYou)
+    msgbox(FallenKingGrove_Text_MysteryNotTheKeeper)
+    msgbox(FallenKingGrove_Text_MysteryChallenge)
+    closemessage
+    // Losable: Ralts alone at Lv. 5 may not win, so a loss heals the party and the scene goes on.
+    trainerbattle_earlyrival(TRAINER_FALLEN_KING_MYSTERY, RIVAL_BATTLE_HEAL_AFTER, FallenKingGrove_Text_MysteryDefeat, FallenKingGrove_Text_MysteryVictory)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(FallenKingGrove_Text_MysteryAfterPlayerLost)
+    } else {
+        msgbox(FallenKingGrove_Text_MysteryAfterPlayerWon)
+    }
+    msgbox(FallenKingGrove_Text_MysteryTruthWillBeRevealed)
+    closemessage
+    applymovement(LOCALID_FALLEN_KING_GROVE_MYSTERY, moves(face_left, walk_left))
+    waitmovement(0)
+    removeobject(LOCALID_FALLEN_KING_GROVE_MYSTERY)
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_right))
+    waitmovement(0)
+    msgbox(FallenKingGrove_Text_StevenBeCareful)
+    closemessage
+    return
 }
 
 script FallenKingGrove_EventScript_ReceivedRaltsFanfare {
@@ -110,4 +158,51 @@ text FallenKingGrove_Text_ObtainedRalts {
 text FallenKingGrove_Text_StevenAfterStory {
     format("AZ, the fallen king…\p"
            "I wonder if he is still out there, searching for his FLOETTE.")
+}
+
+text FallenKingGrove_Text_StevenWhoAreYou {
+    format("Wait… Who are you?")
+}
+
+text FallenKingGrove_Text_MysteryNotTheKeeper {
+    format("So STEVEN chose you.\p"
+           "How careless.\p"
+           "You are not meant to be the keeper of this secret.")
+}
+
+text FallenKingGrove_Text_MysteryChallenge {
+    format("For three thousand years, we have kept the truth buried beneath these roots.\p"
+           "The one who spared the king knew what that mercy cost.\p"
+           "Show me you can bear its weight… or let it go!")
+}
+
+text FallenKingGrove_Text_MysteryDefeat {
+    format("Hmph. The blade bends… but it does not break.")
+}
+
+text FallenKingGrove_Text_MysteryVictory {
+    format("You are not ready. Not yet.")
+}
+
+text FallenKingGrove_Text_MysteryAfterPlayerWon {
+    format("Your RALTS fought for you without fear.\p"
+           "Perhaps it chose you long before STEVEN did.")
+}
+
+text FallenKingGrove_Text_MysteryAfterPlayerLost {
+    format("Do not look so lost. I will not take it from you.\p"
+           "That RALTS chose you long before STEVEN did.")
+}
+
+text FallenKingGrove_Text_MysteryTruthWillBeRevealed {
+    format("But remember this.\p"
+           "The truth only sleeps.\p"
+           "One day, it will be revealed to the whole world…\p"
+           "And on that day, you will have to choose a side.")
+}
+
+text FallenKingGrove_Text_StevenBeCareful {
+    format("That trainer knew the legend…\p"
+           "Whoever they are, they have been watching this grove.\p"
+           "Be careful, {PLAYER}.")
 }
