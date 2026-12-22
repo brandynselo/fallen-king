@@ -36585,63 +36585,63 @@
             "encounter_rate": 20,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 7,
+                "min_level": 3,
+                "max_level": 4,
                 "species": "SPECIES_FLETCHLING"
               },
               {
-                "min_level": 5,
-                "max_level": 7,
+                "min_level": 3,
+                "max_level": 4,
                 "species": "SPECIES_BUNNELBY"
               },
               {
-                "min_level": 5,
-                "max_level": 6,
+                "min_level": 3,
+                "max_level": 4,
                 "species": "SPECIES_SCATTERBUG"
               },
               {
-                "min_level": 5,
-                "max_level": 7,
+                "min_level": 3,
+                "max_level": 4,
                 "species": "SPECIES_FLABEBE"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 3,
+                "max_level": 4,
                 "species": "SPECIES_SKIDDO"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 3,
+                "max_level": 4,
                 "species": "SPECIES_LITLEO"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 5,
+                "max_level": 5,
                 "species": "SPECIES_PANCHAM"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 5,
+                "max_level": 5,
                 "species": "SPECIES_ESPURR"
               },
               {
-                "min_level": 7,
-                "max_level": 9,
+                "min_level": 6,
+                "max_level": 6,
                 "species": "SPECIES_HONEDGE"
               },
               {
-                "min_level": 7,
-                "max_level": 9,
+                "min_level": 6,
+                "max_level": 6,
                 "species": "SPECIES_KLEFKI"
               },
               {
-                "min_level": 8,
-                "max_level": 10,
+                "min_level": 7,
+                "max_level": 7,
                 "species": "SPECIES_HONEDGE"
               },
               {
-                "min_level": 8,
-                "max_level": 10,
+                "min_level": 7,
+                "max_level": 7,
                 "species": "SPECIES_KLEFKI"
               }
             ]
